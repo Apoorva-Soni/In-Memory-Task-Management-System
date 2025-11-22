@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Management</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+   <h2>Task Management</h2>
+
+<div class="task-container">
+    <% for (let t of tasks) { %>
+    <div class="user-tasks">
+        <h3 class="username-heading"><%= t.username %></h3>
+      
+    <!-- Add task form -->
+    <form method="POST" action="/task/add/<%= t.username %>">
+        <input type="text" name="task" placeholder="New task" required>
+        <button type="submit">Add Task</button>
+    </form>
+       <% for (let i = 0; i < t.tasks.length; i++) { %>
+           <form method="POST" action="/task/done/<%= t.username %>/<%= i %>" style="display:inline;">
+               <input type="checkbox" onchange="this.form.submit()" <%= t.tasks[i].done ? "checked" : "" %>>
+               <span style=<%= t.tasks[i].done ? 'text-decoration:line-through;color:gray;' : '' %>>
+               <%= t.tasks[i].name %>
+               </span>
+            </form>
+            <br>
+<% } %>
+
+    </div>
+<% } %>
+</div><br>
+<a href="http://localhost:8080/task/new">Create new username</a>
+</body>
+</html>

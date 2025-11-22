@@ -1,0 +1,106 @@
+/* Body */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f9f9f9;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Page title */
+h2 {
+    font-size: 36px;
+    color: #333;
+    margin-bottom: 40px;
+    font-weight: 600;
+}
+
+/* Container for all users */
+.task-container {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Each user's task section */
+.user-tasks {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Hover effect */
+.user-tasks:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+/* Username heading */
+.username-heading {
+    font-size: 22px;
+    font-weight: 600;
+    color: #1e88e5;
+    margin-bottom: 12px;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 5px;
+}
+
+/* Tasks styling */
+.task-item {
+    font-size: 16px;
+    color: #555;
+    margin-left: 15px;
+    margin-bottom: 8px;
+    position: relative;
+    padding-left: 10px;
+}
+
+/* Small bullet before each task */
+.task-item::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: #1e88e5;
+    font-weight: bold;
+}
+
+
+/* Style for Add Task form inside user card */
+.user-tasks form {
+    display: flex;
+    gap: 10px;              /* space between input and button */
+    margin-top: 10px;       /* space above form */
+}
+
+.user-tasks input[type="text"] {
+    flex: 1;                /* input takes all available width */
+    padding: 6px 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+    font-size: 0.9rem;
+}
+
+.user-tasks input[type="text"]:focus {
+    border-color: #2980b9;
+}
+
+.user-tasks button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 5px;
+    background-color: #2980b9;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.user-tasks button:hover {
+    background-color: #3498db;
+}
